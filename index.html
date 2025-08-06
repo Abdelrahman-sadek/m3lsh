@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting...</title>
+    <!--
+        This meta tag performs the redirection.
+        content="0; url=YOUR_DESTINATION_URL" means:
+        - "0": Redirect immediately (0 seconds delay).
+        - "url=YOUR_DESTINATION_URL": The URL to redirect to.
+        Replace 'https://www.example.com' with your desired destination URL.
+    -->
+    <meta http-equiv="refresh" content="0; url=https://www.example.com">
+    <script>
+        // JavaScript fallback for redirection, in case the meta refresh tag is ignored or blocked.
+        // This script will execute after a very short delay to ensure the meta tag has a chance.
+        window.onload = function() {
+            setTimeout(function() {
+                window.location.replace('https://www.example.com'); // Use replace to prevent back button issues
+            }, 100); // Small delay to prioritize meta refresh
+        };
+    </script>
+    <style>
+        /* Basic styling to inform the user they are being redirected */
+        body {
+            font-family: 'Inter', sans-serif; /* Using Inter font as per instructions */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Redirecting you...</h1>
+        <p>If you are not redirected automatically, <a href="https://www.example.com">click here</a>.</p>
+    </div>
+</body>
+</html>
